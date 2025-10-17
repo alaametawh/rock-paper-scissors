@@ -4,9 +4,44 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>rock paper scissors</title>
-    <script src="javascript.js"></script>
+    <script src="javascript.js" defer></script>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="container">
 
+    <div class="options">
+        <button id="Rock">Rock</button>
+        <button id="Paper">Paper</button>
+        <button id="Scissors">Scissors</button>
+    </div>
+    <div class="lastWinner">
+        <p class="text">Last Winner</p>
+        <div id="lastwinner" style="font-size: 18px;  color: #47A8BD;  font-weight: bold;">NONE WON YET</div>
+    </div>
+    <div class="score">
+        <div class="player" style="width: 300px;">
+            <p class="playerscore">Player score</p>
+            <div id="player" style="font-size: 18px;  color: #47A8BD; font-weight: bold;">0</div>
+        </div>
+        <div class="computer" style="width: 300px;">
+            <p class="computerscore">Computer Score</p>
+            <div id="computer" style="font-size: 18px;  color: #47A8BD; font-weight: bold;">0</div>
+        </div>
+    </div>
+
+    <div class="results">
+        <div class="current" style="width: 300px;">
+            <p class="text">Round result</p>
+            <div id="result" style="font-size: 18px;  color: #47A8BD; font-weight: bold;">Pick a Card</div>
+        </div>
+        <div class="final" style="width: 300px;">
+            <p class="text">Remaining rounds</p>
+            <div id="winner" style="font-size: 18px; color: #47A8BD; font-weight: bold;">5</div>
+        </div>
+    </div>
+
+    </div>
+    
 </body>
 </html>

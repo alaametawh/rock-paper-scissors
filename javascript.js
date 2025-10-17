@@ -3,52 +3,46 @@ function getComputerChoice() {
     let computerChoice = Choices[Math.floor(Math.random() * Choices.length)]
     return computerChoice
 }
-function getUserChoice() {
-    let userChoice = prompt("choose: Rock Paper scissors ")
-    return userChoice.toLowerCase()
-}
 function playRound(humanSelection,computerSelection) {
-    if (humanSelection == computerSelection){
-        return "draw"
-    }
-    else if (humanSelection == "rock" && computerSelection == "scissors") {
-        return "win"
-    }
-    else if (humanSelection == "rock" && computerSelection == "paper") {
-        return "lose"
-    }
-    else if (humanSelection == "paper" && computerSelection == "rock") {
-        return "win"
-    }
-    else if (humanSelection == "paper" && computerSelection == "scissors") {
-        return "lose"
-    }
-    else if (humanSelection == "scissors" && computerSelection == "paper") {
-        return "win"
-    }
-    else if (humanSelection == "scissors" && computerSelection == "rock") {
-        return "lose"
-    }
+    if (humanSelection == computerSelection) {result.textContent = "DRAW"}
+    else if ((humanSelection == "rock" && computerSelection == "scissors") ||
+            (humanSelection == "paper" && computerSelection == "rock") ||
+            (humanSelection == "scissors" && computerSelection == "paper")){result.textContent = "YOU WIN"; playerScore++}
+    else{result.textContent = "YOU LOSE"; computerScore++}
+    checkWinner()
+    player.textContent = playerScore
+    computer.textContent = computerScore
 }
-function playGame() {
-    let humanScore = 0
-    let computerScore = 0
-    for (let i = 0; i<5;i++){
-        let humanSelection = getUserChoice()
-        let computerSelection = getComputerChoice()
-        let result = playRound(humanSelection,computerSelection)
-        if (result == "draw") {console.log("DRAW")}
-        else if (result == "win"){
-            console.log(`YOU ${result.toUpperCase()}\n${humanSelection} Beats ${computerSelection}`)
-            humanScore += 1
-        }
-        else if (result == "lose"){
-            console.log(`YOU ${result.toUpperCase()}\n${computerSelection} Beats ${humanSelection}`)
-            computerScore += 1
-        }
+function checkWinner(){
+    if (playerScore === 5 && computerScore < 5) {
+        winner.textContent = "PLAYER WON!"
+        lastWinner.textContent = "PLAYER"
+        playerScore = 0;
+        computerScore = 0;
     }
-    if (humanScore > computerScore) {console.log(`YOU WIN\nYOUR SCORE: ${humanScore}\nCOMPUTER SCORE: ${computerScore}`)}
-    else if (computerScore > humanScore) {console.log(`YOU LOSE\nYOUR SCORE: ${humanScore}\nCOMPUTER SCORE: ${computerScore}`)}
-    else {console.log(`DRAW\nYOUR SCORE: ${humanScore}\nCOMPUTER SCORE: ${computerScore}`)}
+    else if (computerScore === 5 && playerScore < 5) {
+        winner.textContent = "Computer WON!"
+        lastWinner.textContent = "COMPUTER"
+        playerScore = 0;
+        computerScore = 0;
+    }
+    else {
+        winner.textContent = 5 - (Math.max(playerScore,computerScore))
+    }
+
 }
-playGame()
+let playerScore = 0
+let computerScore = 0
+const rock = document.querySelector("#Rock")
+const paper = document.querySelector("#Paper")
+const scissors = document.querySelector("#Scissors")
+const result = document.querySelector("#result")
+const winner = document.querySelector("#winner")
+const player = document.querySelector("#player")
+const computer = document.querySelector("#computer")
+const lastWinner = document.querySelector("#lastwinner")
+
+rock.addEventListener("click",() => playRound("rock",getComputerChoice()));
+paper.addEventListener("click",() => playRound("paper",getComputerChoice()));
+scissors.addEventListener("click",() => playRound("scissors",getComputerChoice()));
+console.log(getComputerChoice())
